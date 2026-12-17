@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WIN LAND by EL SHAFA - Sistem Manajemen Developer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js untuk grafik Dashboard Owner -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .siteplan-pin {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+            pointer-events: auto;
+        }
+        .siteplan-pin:hover, .siteplan-pin:active {
+            transform: translate(-50%, -62%) scale(1.18);
+            z-index: 30;
+        }
+        .pin-crosshair {
+            cursor: crosshair;
+        }
+        .siteplan-shape-label {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 12;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- ===================================================== -->
+    <!-- HALAMAN LOGIN DIVISI / PENGGUNA                       -->
+    <!-- ===================================================== -->
+    <div id="login-screen" class="fixed inset-0 z-[110] bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 space-y-6 my-auto">
+            <div class="text-center space-y-2">
+                <div id="login-logo-box" class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg text-brand-900 font-extrabold text-2xl overflow-hidden border border-slate-200">
+                    <span id="login-logo-fallback">WL</span>
+                    <img id="login-logo-img" src="" alt="Logo WIN LAND by EL SHAFA" class="w-full h-full object-contain hidden bg-white">
+                </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight">WIN LAND <span class="text-gold-600">by EL SHAFA</span></h1>
+                <p class="text-xs text-slate-500">Masuk sesuai divisi untuk mengakses dashboard &amp; autosave real-time</p>
+            </div>
+
+            <!-- Pilihan Cepat Akun Divisi -->
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Akses Cepat Per Divisi</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                    <button type="button" onclick="quickFillLogin('owner@winland.id', '123456')" class="p-2.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/60 text-left transition">
+                        <div class="font-bold text-slate-800"><i class="fa-solid fa-crown text-gold-500 mr-1"></i> Owner</div>
+                        <div class="text-[10px] text-slate-500 truncate">Semua Akses</div>
+                    </button>
+                    <button type="button" onclick="quickFillLogin('marketing@winland.id', '123456')" class="p-2.5 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/60 text-left transition">
+                        <div class="font-bold text-slate-800"><i class="fa-solid fa-bullhorn text-emerald-600 mr-1"></i> Marketing</div>
+                        <div class="text-[10px] text-slate-500 truncate">Keep &amp; Berkas</div>
+                    </button>
+                    <button type="button" onclick="quickFillLogin('admin@winland.id', '123456')" class="p-2.5 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50/60 text-left transition">
+                        <div class="font-bold text-slate-800"><i class="fa-solid fa-folder-open text-sky-600 mr-1"></i> Admin</div>
+                        <div class="text-[10px] text-slate-500 truncate">Siteplan &amp; Bank</div>
+                    </button>
+                    <button type="button" onclick="quickFillLogin('keuangan@winland.id', '123456')" class="p-2.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/60 text-left transition">
+                        <div class="font-bold text-slate-800"><i class="fa-solid fa-wallet text-amber-600 mr-1"></i> Keuangan</div>
+                        <div class="text-[10px] text-slate-500 truncate">Arus Kas</div>
+                    </button>
+                    <button type="button" onclick="quickFillLogin('teknik@winland.id', '123456')" class="p-2.5 rounded-xl border border-slate-200 hover:border-orange-400 hover:bg-orange-50/60 text-left transition col-span-2 sm:col-span-2">
+                        <div class="font-bold text-slate-800"><i class="fa-solid fa-helmet-safety text-orange-600 mr-1"></i> Teknik</div>
+                        <div class="text-[10px] text-slate-500 truncate">Progres Fisik, Fasos/Fasum &amp; Komplen</div>
+                    </button>
+                </div>
+            </div>
+
+            <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label id="login-id-label" class="block text-xs font-semibold text-slate-600 mb-1">Email / Username / No. HP Marketing</label>
+                    <input type="text" id="login-email" required placeholder="owner@winland.id atau 0812xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                    <p class="text-[10px] text-slate-400 mt-1">Marketing masuk memakai <b>No. HP</b> yang didaftarkan Admin (default password: <code class="bg-slate-100 px-1 rounded text-slate-600">123456</code>).</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+                    <div class="relative">
+                        <input type="password" id="login-password" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                        <button type="button" onclick="toggleLoginPassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1" aria-label="Tampilkan password">
+                            <i id="login-eye-icon" class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                <p id="login-error" class="text-xs text-rose-600 font-medium hidden"></p>
+                <button type="submit" class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold shadow-lg flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Masuk ke Dashboard</span>
+                </button>
+            </form>
+
+            <div class="text-[11px] text-center text-slate-400 border-t border-slate-100 pt-4">
+                Password default akun: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-600">123456</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 left-5 sm:left-auto z-[120] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 px-4 py-3 rounded-xl shadow-2xl text-white text-sm font-medium bg-slate-900 sm:max-w-sm">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
+        <span id="toast-msg">Berhasil disimpan</span>
+    </div>
+
+    <!-- Mobile Sidebar Overlay Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] z-40 hidden lg:hidden"></div>
+
+    <!-- Main Wrapper -->
+    <div class="flex h-screen overflow-hidden w-full">
+
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-brand-900 text-white flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 lg:static shadow-2xl shrink-0">
+            <!-- Brand Header -->
+            <div class="p-5 border-b border-brand-800 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="sidebar-logo-box" class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg text-brand-900 font-extrabold text-lg overflow-hidden shrink-0">
+                        <span id="sidebar-logo-fallback">WL</span>
+                        <img id="sidebar-logo-img" src="" alt="Logo Perusahaan" class="w-full h-full object-contain hidden bg-white">
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="font-bold text-base tracking-wide leading-tight truncate">WIN LAND</h1>
+                        <p class="text-[11px] text-gold-400 font-medium tracking-widest uppercase truncate">by EL SHAFA</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                    <button id="btn-edit-logo-sidebar" type="button" onclick="openLogoEditorModal()" title="Edit / Upload Logo (Owner)" class="hidden text-brand-100 hover:text-gold-400 p-2 rounded-lg hover:bg-brand-800 transition" aria-label="Edit Logo Perusahaan">
+                        <i class="fa-solid fa-camera text-sm"></i>
+                    </button>
+                    <button onclick="toggleSidebar()" class="lg:hidden text-brand-100 hover:text-white p-2 rounded-lg" aria-label="Tutup menu">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cloud Sync Status Banner -->
+            <div class="px-4 py-3 bg-brand-800/70 border-b border-brand-800">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                        <span id="sync-text" class="text-xs font-semibold text-brand-100 truncate">Mode Lokal / Demo</span>
+                    </div>
+                    <button type="button" onclick="syncFromCloud(true)" title="Sinkronkan sekarang" class="text-brand-100 hover:text-gold-400 p-1 rounded transition">
+                        <i id="sync-icon" class="fa-solid fa-rotate text-xs"></i>
+                    </button>
+                </div>
+                <p id="sync-time" class="text-[10px] text-brand-100/80 mt-0.5 truncate">Tersimpan di browser</p>
+            </div>
+
+            <!-- Menu Navigasi Divisi -->
+            <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 text-sm">
+                <button type="button" data-nav="owner" onclick="navigate('owner')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left font-medium text-brand-100 hover:bg-brand-800/80 transition">
+                    <i class="fa-solid fa-crown w-4 text-center text-gold-400"></i>
+                    <span>Dashboard Owner</span>
+                </button>
+                <button type="button" data-nav="marketing" onclick="navigate('marketing')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left font-medium text-brand-100 hover:bg-brand-800/80 transition">
+                    <i class="fa-solid fa-bullhorn w-4 text-center text-emerald-400"></i>
+                    <span>Marketing &amp; Siteplan</span>
+                </button>
+                <button type="button" data-nav="admin" onclick="navigate('admin')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left font-medium text-brand-100 hover:bg-brand-800/80 transition">
+                    <i class="fa-solid fa-folder-open w-4 text-center text-sky-400"></i>
+                    <span>Admin &amp; Progres Bank</span>
+                </button>
+                <button type="button" data-nav="keuangan" onclick="navigate('keuangan')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left font-medium text-brand-100 hover:bg-brand-800/80 transition">
+                    <i class="fa-solid fa-wallet w-4 text-center text-amber-400"></i>
+                    <span>Keuangan &amp; Arus Kas</span>
+                </button>
+                <button type="button" data-nav="teknik" onclick="navigate('teknik')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left font-medium text-brand-100 hover:bg-brand-800/80 transition">
+                    <i class="fa-solid fa-helmet-safety w-4 text-center text-orange-400"></i>
+                    <span>Teknik &amp; Progres Fisik</span>
+                </button>
+                <div class="pt-3 mt-3 border-t border-brand-800">
+                    <button type="button" data-nav="settings" onclick="navigate('settings')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left font-medium text-brand-100 hover:bg-brand-800/80 transition">
+                        <i class="fa-solid fa-cloud-arrow-up w-4 text-center text-indigo-300"></i>
+                        <span>Setup Apps Script &amp; Sync</span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Footer Profil Pengguna Aktif -->
+            <div class="p-3.5 border-t border-brand-800 bg-brand-900/90 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <p id="active-user-name" class="text-xs font-bold text-white truncate">Pengguna</p>
+                        <p id="active-user-role" class="text-[10px] text-gold-400 truncate">Divisi</p>
+                    </div>
+                    <button type="button" onclick="openChangePasswordModal()" title="Ubah Password" class="p-2 rounded-lg bg-brand-800 hover:bg-brand-700 text-gold-400 transition shrink-0" aria-label="Ubah Password">
+                        <i class="fa-solid fa-key text-xs"></i>
+                    </button>
+                </div>
+                <button type="button" onclick="logoutUser()" class="w-full py-2 px-3 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Keluar / Ganti Akun</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <!-- Topbar -->
+            <header class="bg-white border-b border-slate-200 px-3 sm:px-6 py-3 flex items-center justify-between gap-2 shadow-sm z-30 shrink-0">
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 shrink-0" aria-label="Buka menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <h2 id="page-title" class="text-base sm:text-xl font-bold text-slate-800 truncate">Dashboard Owner</h2>
+                        <p id="page-subtitle" class="text-xs text-slate-500 hidden sm:block truncate">Ringkasan eksekutif seluruh divisi secara real-time</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="openChangePasswordModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+                        <i class="fa-solid fa-key text-amber-500"></i>
+                        <span>Ubah Password</span>
+                    </button>
+                    <div id="autosave-badge" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium border border-emerald-200">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Autosave Aktif</span>
+                    </div>
+                    <button onclick="openQuickKeepFromTopbar()" class="px-3 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-plus"></i>
+                        <span class="hidden sm:inline">Keep Kavling</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dynamic Views Container -->
+            <main class="flex-1 overflow-y-auto p-3 sm:p-6 space-y-6">
+
+                <!-- ===================================================== -->
+                <!-- 1. DASHBOARD OWNER                                     -->
+                <!-- ===================================================== -->
+                <section id="view-owner" class="view-section space-y-6">
+                    <!-- KPI Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Kavling</p>
+                                <h3 id="kpi-total-kavling" class="text-2xl font-extrabold text-slate-800 mt-1">0</h3>
+                                <p id="kpi-kavling-sub" class="text-xs text-emerald-600 mt-1 font-medium">0 Tersedia • 0 Akad</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Saldo Kas Bersih</p>
+                                <h3 id="kpi-saldo-kas" class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1 truncate">Rp 0</h3>
+                                <p id="kpi-kas-sub" class="text-xs text-slate-500 mt-1 truncate">In: Rp 0 • Out: Rp 0</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-sack-dollar"></i>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Rata-rata Progres</p>
+                                <h3 id="kpi-progres-fisik" class="text-2xl font-extrabold text-sky-700 mt-1">0%</h3>
+                                <p id="kpi-fasos-sub" class="text-xs text-slate-500 mt-1">Rumah &amp; Fasos Fasum</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-trowel-bricks"></i>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Komplen Aktif</p>
+                                <h3 id="kpi-komplen" class="text-2xl font-extrabold text-rose-600 mt-1">0</h3>
+                                <p id="kpi-komplen-sub" class="text-xs text-slate-500 mt-1">Perlu tindak lanjut teknik</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-slate-800 mb-4 flex flex-wrap items-center justify-between gap-2">
+                                <span>Ringkasan Arus Kas (Pemasukan vs Pengeluaran)</span>
+                                <span class="text-xs font-normal text-slate-500">Terintegrasi real-time</span>
+                            </h3>
+                            <div class="h-64 relative w-full">
+                                <canvas id="chartCashflow"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-slate-800 mb-4">Status Kavling Siteplan</h3>
+                            <div class="h-64 relative w-full">
+                                <canvas id="chartKavling"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Owner Monitoring Grid: Kas Terbaru + Fasos/Komplen -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                                <h3 class="font-bold text-slate-800 text-sm sm:text-base">Arus Kas Terbaru</h3>
+                                <button onclick="navigate('keuangan')" class="text-xs text-brand-700 hover:underline font-semibold">Lihat Semua →</button>
+                            </div>
+                            <div id="owner-cashflow-list" class="divide-y divide-slate-100 max-h-72 overflow-y-auto"></div>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                                <h3 class="font-bold text-slate-800 text-sm sm:text-base">Progres Fasos/Fasum &amp; Komplen</h3>
+                                <button onclick="navigate('teknik')" class="text-xs text-orange-600 hover:underline font-semibold">Kelola →</button>
+                            </div>
+                            <div id="owner-teknik-list" class="p-4 space-y-3 max-h-72 overflow-y-auto"></div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Table for Owner -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-4 sm:p-5 border-b border-slate-100">
+                            <h3 class="font-bold text-slate-800">Rekapitulasi Seluruh Kavling</h3>
+                            <p class="text-xs text-slate-500">Pantauan status bank, progres pembangunan, dan kelengkapan berkas</p>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left min-w-[640px]">
+                                <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+                                    <tr>
+                                        <th class="px-5 py-3">Kavling</th>
+                                        <th class="px-5 py-3">Konsumen</th>
+                                        <th class="px-5 py-3">Status &amp; Bank</th>
+                                        <th class="px-5 py-3">Progres Fisik</th>
+                                        <th class="px-5 py-3">Berkas</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="owner-summary-tbody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===================================================== -->
+                <!-- 2. DASHBOARD MARKETING & SITEPLAN                      -->
+                <!-- ===================================================== -->
+                <section id="view-marketing" class="view-section hidden space-y-6">
+                    <!-- Siteplan Visual Interaktif -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-base sm:text-lg">Siteplan Interaktif WIN LAND by EL SHAFA</h3>
+                                <p class="text-xs text-slate-500">Klik bentuk blok / titik kavling pada gambar siteplan atau kartu kavling di bawah untuk pra-booking.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold">
+                                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">Tersedia</span>
+                                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">Pra-Booking</span>
+                                <span class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 border border-cyan-300">Booking</span>
+                                <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-300">Pemberkasan</span>
+                                <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-300">Proses Bank</span>
+                                <span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-300">SP3K</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">Sudah Akad</span>
+                            </div>
+                        </div>
+
+                        <div id="siteplan-stage" class="relative w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 hidden">
+                            <img id="siteplan-img" src="" alt="Siteplan Proyek" onerror="handleSiteplanImgError()" class="w-full max-h-[480px] object-contain mx-auto block select-none">
+                            <script>
+                                window.handleSiteplanImgError = window.handleSiteplanImgError || function () {
+                                    var stage = document.getElementById('siteplan-stage');
+                                    var empty = document.getElementById('siteplan-empty');
+                                    if (stage) stage.classList.add('hidden');
+                                    if (empty) empty.classList.remove('hidden');
+                                };
+                            </script>
+                            <svg id="siteplan-shapes-layer" viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+                            <div id="siteplan-pins-layer" class="absolute inset-0 w-full h-full pointer-events-none z-20"></div>
+                        </div>
+
+                        <div id="siteplan-empty" class="rounded-2xl border-2 border-dashed border-slate-200 p-8 text-center text-slate-400">
+                            <i class="fa-solid fa-map text-3xl mb-2 text-slate-300"></i>
+                            <p class="text-sm font-semibold text-slate-600">Gambar siteplan belum diunggah</p>
+                            <p class="text-xs mt-1">Admin dapat mengunggah gambar siteplan di menu <b>Admin &amp; Progres Bank</b>. Sementara itu Anda tetap bisa memilih kavling pada grid di bawah.</p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Pilih Kavling</h4>
+                            <div id="kavling-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- Form Pra-Booking & Upload Berkas Konsumen -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+                        <h3 class="font-bold text-slate-800 text-base sm:text-lg mb-1">Form Pra-Booking / Keep Kavling &amp; Upload Berkas</h3>
+                        <p class="text-xs text-slate-500 mb-5">Berkas yang diunggah akan diteruskan ke Admin &amp; Keuangan. <b>Kavling yang sudah di-booking marketing lain tidak bisa diedit (hanya lihat).</b></p>
+
+                        <!-- Peringatan Kunci Kepemilikan Marketing -->
+                        <div id="mkt-lock-banner" class="hidden mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2">
+                            <i class="fa-solid fa-lock text-rose-600 text-sm"></i>
+                            <span id="mkt-lock-banner-text">Kavling ini sudah dibooking oleh marketing lain. Anda hanya dapat melihat detailnya.</span>
+                        </div>
+
+                        <form id="form-marketing" onsubmit="handleMarketingSubmit(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Kavling</label>
+                                    <select id="mkt-kavling" onchange="handleMarketingKavlingChange()" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-brand-500"></select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Konsumen</label>
+                                    <input type="text" id="mkt-nama" required placeholder="Contoh: Budi Santoso" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">No. HP / WhatsApp</label>
+                                    <input type="tel" id="mkt-hp" required placeholder="0812xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Marketing / Sales</label>
+                                    <input type="text" id="mkt-sales" required placeholder="Nama marketing" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nominal Pra-Booking / UTJ (Rp)</label>
+                                    <input type="number" id="mkt-utj" min="0" value="1000000" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                                <div class="sm:col-span-2 lg:col-span-3">
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Checklist Berkas Konsumen</label>
+                                    <div class="flex flex-wrap gap-3 text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                                        <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="doc-ktp" class="accent-brand-600 rounded"> KTP</label>
+                                        <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="doc-kk" class="accent-brand-600 rounded"> KK</label>
+                                        <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="doc-npwp" class="accent-brand-600 rounded"> NPWP</label>
+                                        <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="doc-slip" class="accent-brand-600 rounded"> Slip Gaji</label>
+                                        <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="doc-rek" class="accent-brand-600 rounded"> Rek. Koran</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button id="btn-mkt-submit" type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold shadow-md flex items-center gap-2 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Simpan Pra-Booking</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Daftar Konsumen Saya (Edit & Upload Berkas + Ajukan Komplen) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-base sm:text-lg">Konsumen Saya (Upload Berkas &amp; Komplen)</h3>
+                                <p class="text-xs text-slate-500">Hanya menampilkan kavling yang Anda booking agar Anda dapat menambah berkas konsumen atau mengajukan form komplen.</p>
+                            </div>
+                        </div>
+                        <div id="mkt-my-consumers" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                    </div>
+
+                    <!-- Form Upload Komplen dari Konsumen (Marketing) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+                        <h3 class="font-bold text-slate-800 text-base sm:text-lg mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-file-signature text-rose-600"></i> Upload Form Komplen Konsumen
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-4">Kirimkan keluhan dari konsumen beserta foto/dokumen pendukung. Admin akan meninjau dan mengajukan ke Teknik untuk diceklis setelah selesai.</p>
+                        <form id="form-mkt-komplen" onsubmit="handleMarketingKomplenSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Kavling Konsumen</label>
+                                <select id="mkt-kmp-kavling" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-rose-500"></select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Isi Komplen / Keluhan</label>
+                                <input type="text" id="mkt-kmp-desc" required placeholder="Contoh: Atap teras rembes saat hujan" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-rose-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Form / Foto</label>
+                                <input type="file" id="mkt-kmp-file" accept="image/*,.pdf" class="w-full text-[11px] text-slate-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-rose-50 file:text-rose-700 hover:file:bg-rose-100">
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-4 flex justify-end">
+                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                                    <i class="fa-solid fa-paper-plane mr-1"></i> Kirim Komplen ke Admin
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ===================================================== -->
+                <!-- 3. DASHBOARD ADMIN & PROGRES BANK                      -->
+                <!-- ===================================================== -->
+                <section id="view-admin" class="view-section hidden space-y-6">
+                    <!-- Upload Siteplan & Tambah Kavling -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+                            <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-image text-sky-600"></i> Upload / Ganti Gambar Siteplan
+                            </h3>
+                            <p class="text-xs text-slate-500">Gambar akan disimpan di penyimpanan lokal browser (gunakan gambar ukuran kecil/terkompresi &lt; 1MB agar optimal).</p>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <label class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer transition inline-flex items-center gap-2">
+                                    <i class="fa-solid fa-upload"></i> Pilih Gambar Siteplan
+                                    <input type="file" id="admin-siteplan-file" accept="image/*" onchange="handleSiteplanUpload(event)" class="hidden">
+                                </label>
+                                <button type="button" onclick="clearSiteplanImage()" class="px-4 py-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition">
+                                    Hapus Gambar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+                            <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-user-plus text-emerald-600"></i> Tambah Akun Marketing (Login No. HP)
+                            </h3>
+                            <form onsubmit="handleAddMarketingUser(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <input type="text" id="new-mkt-name" required placeholder="Nama Lengkap" class="rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-brand-500">
+                                <input type="tel" id="new-mkt-hp" required placeholder="No. HP (ID Login)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-brand-500">
+                                <button type="submit" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                                    <i class="fa-solid fa-plus mr-1"></i> Daftarkan
+                                </button>
+                            </form>
+                            <div id="admin-marketing-list" class="flex flex-wrap gap-2 text-xs"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Kelola Kavling & Progres Bank -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="font-bold text-slate-800">Kelola Status Kavling &amp; Progres Bank</h3>
+                                <p class="text-xs text-slate-500">Perbarui status kavling, nama bank KPR, dan kelengkapan berkas secara langsung</p>
+                            </div>
+                            <button type="button" onclick="promptAddKavling()" class="px-3.5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold inline-flex items-center gap-1.5 transition shrink-0">
+                                <i class="fa-solid fa-plus"></i> Tambah Blok/Kavling
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs sm:text-sm text-left min-w-[780px]">
+                                <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+                                    <tr>
+                                        <th class="px-4 py-3">Kavling</th>
+                                        <th class="px-4 py-3">Tipe / Harga</th>
+                                        <th class="px-4 py-3">Konsumen &amp; Sales</th>
+                                        <th class="px-4 py-3">Status</th>
+                                        <th class="px-4 py-3">Bank KPR</th>
+                                        <th class="px-4 py-3">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-kavling-tbody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Antrean Komplen dari Marketing -> Ajukan ke Teknik -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-4 sm:p-5 border-b border-slate-100">
+                            <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-clipboard-list text-rose-600"></i> Pengajuan Komplen Konsumen (Ajukan ke Teknik)
+                            </h3>
+                            <p class="text-xs text-slate-500">Tinjau form komplen yang diunggah Marketing lalu klik <b>Ajukan ke Teknik</b> agar muncul sebagai daftar ceklis di divisi Teknik.</p>
+                        </div>
+                        <div id="admin-komplen-list" class="p-4 space-y-3"></div>
+                    </div>
+                </section>
+
+                <!-- ===================================================== -->
+                <!-- 4. DASHBOARD KEUANGAN & ARUS KAS                       -->
+                <!-- ===================================================== -->
+                <section id="view-keuangan" class="view-section hidden space-y-6">
+                    <!-- Summary Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-2xl p-5 text-white shadow-md">
+                            <p class="text-xs text-emerald-100 uppercase font-semibold tracking-wider">Total Pemasukan</p>
+                            <h3 id="fin-total-in" class="text-2xl font-extrabold mt-1">Rp 0</h3>
+                        </div>
+                        <div class="bg-gradient-to-br from-rose-600 to-rose-800 rounded-2xl p-5 text-white shadow-md">
+                            <p class="text-xs text-rose-100 uppercase font-semibold tracking-wider">Total Pengeluaran</p>
+                            <h3 id="fin-total-out" class="text-2xl font-extrabold mt-1">Rp 0</h3>
+                        </div>
+                        <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-5 text-white shadow-md">
+                            <p class="text-xs text-slate-300 uppercase font-semibold tracking-wider">Saldo Kas Perusahaan</p>
+                            <h3 id="fin-saldo" class="text-2xl font-extrabold mt-1 text-gold-400">Rp 0</h3>
+                        </div>
+                    </div>
+
+                    <!-- Form Input Arus Kas -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+                        <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-money-bill-transfer text-amber-500"></i>
+                            Catat Transaksi Arus Kas
+                        </h3>
+                        <form id="form-keuangan" onsubmit="handleCashflowSubmit(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
+                                <input type="date" id="cf-date" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis</label>
+                                <select id="cf-type" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-brand-500">
+                                    <option value="in">Pemasukan (+)</option>
+                                    <option value="out">Pengeluaran (-)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label>
+                                <select id="cf-category" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-brand-500">
+                                    <option value="Pencairan Bank">Pencairan Bank</option>
+                                    <option value="Booking / UTJ">Booking / UTJ</option>
+                                    <option value="DP Konsumen">DP Konsumen</option>
+                                    <option value="Material Bangunan">Material Bangunan</option>
+                                    <option value="Upah Tukang">Upah Tukang</option>
+                                    <option value="Operasional">Operasional</option>
+                                    <option value="Lain-lain">Lain-lain</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nominal (Rp)</label>
+                                <input type="number" id="cf-amount" min="0" required placeholder="5000000" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label>
+                                <input type="text" id="cf-desc" required placeholder="Detail transaksi..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div class="md:col-span-2 lg:col-span-5 flex justify-end">
+                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-sm transition">
+                                    <i class="fa-solid fa-plus mr-1"></i> Simpan Transaksi
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tabel Riwayat Arus Kas -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-4 sm:p-5 border-b border-slate-100">
+                            <h3 class="font-bold text-slate-800">Buku Kas WIN LAND by EL SHAFA</h3>
+                            <p class="text-xs text-slate-500">Riwayat pemasukan dan pengeluaran proyek secara real-time</p>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left min-w-[640px]">
+                                <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+                                    <tr>
+                                        <th class="px-4 py-3">Tanggal</th>
+                                        <th class="px-4 py-3">Kategori</th>
+                                        <th class="px-4 py-3">Keterangan</th>
+                                        <th class="px-4 py-3 text-right">Nominal</th>
+                                        <th class="px-4 py-3 text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="keuangan-tbody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===================================================== -->
+                <!-- 5. DASHBOARD TEKNIK & PROGRES FISIK                    -->
+                <!-- ===================================================== -->
+                <section id="view-teknik" class="view-section hidden space-y-6">
+                    <!-- Progres Fisik Kavling -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+                        <div>
+                            <h3 class="font-bold text-slate-800">Update Progres Fisik Pembangunan Unit</h3>
+                            <p class="text-xs text-slate-500">Geser slider untuk memperbarui persentase progres pembangunan tiap kavling secara real-time</p>
+                        </div>
+                        <div id="teknik-kavling-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    </div>
+
+                    <!-- Fasos/Fasum & Komplen Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+                            <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-road text-orange-500"></i> Progres Fasos &amp; Fasum
+                            </h3>
+                            <div id="teknik-fasos-list" class="space-y-4"></div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+                            <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-screwdriver-wrench text-rose-500"></i> Laporan Komplen Konsumen
+                            </h3>
+                            <form onsubmit="handleAddKomplen(event)" class="flex flex-col sm:flex-row gap-2">
+                                <select id="kmp-kavling" class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white outline-none"></select>
+                                <input type="text" id="kmp-desc" required placeholder="Detail keluhan (misal: Atap rembes)" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-rose-400">
+                                <button type="submit" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0 transition">
+                                    Tambah
+                                </button>
+                            </form>
+                            <div id="teknik-komplen-list" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===================================================== -->
+                <!-- 6. SETUP APPS SCRIPT & BACKUP DATA                     -->
+                <!-- ===================================================== -->
+                <section id="view-settings" class="view-section hidden space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+                        <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-cloud-arrow-up text-indigo-500"></i> Integrasi Google Apps Script (Opsional)
+                        </h3>
+                        <p class="text-xs text-slate-500">Tempelkan URL Web App Google Apps Script Anda untuk sinkronisasi cloud multi-perangkat. Tanpa URL ini, seluruh data otomatis tersimpan aman di browser (localStorage).</p>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/xxxx/exec" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" onclick="saveGasUrl()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">Simpan URL</button>
+                            <button type="button" onclick="syncFromCloud(true)" class="px-4 py-2.5 rounded-xl border border-indigo-200 text-indigo-700 hover:bg-indigo-50 text-sm font-semibold transition">Sync Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+                            <h3 class="font-bold text-slate-800">Cadangan Data (Export / Import JSON)</h3>
+                            <p class="text-xs text-slate-500">Unduh salinan seluruh data ke file JSON atau pulihkan dari file cadangan.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="exportDataJSON()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+                                    <i class="fa-solid fa-download"></i> Export JSON
+                                </button>
+                                <label class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 transition">
+                                    <i class="fa-solid fa-upload"></i> Import JSON
+                                    <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-rose-200 shadow-sm p-5 space-y-3">
+                            <h3 class="font-bold text-rose-700">Reset Data Demo</h3>
+                            <p class="text-xs text-slate-500">Kembalikan seluruh data kavling, arus kas, progres teknik, dan akun ke kondisi awal demo.</p>
+                            <button type="button" onclick="resetAllDemoData()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-trash-rotate-left"></i> Reset ke Data Awal
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MODAL UBAH PASSWORD                                    -->
+    <!-- ===================================================== -->
+    <div id="modal-password" class="fixed inset-0 z-[130] bg-slate-900/60 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-slate-800">Ubah Password Akun</h3>
+                <button type="button" onclick="closeModal('modal-password')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleChangePassword(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Password Baru</label>
+                    <input type="password" id="new-user-password" required minlength="4" placeholder="Minimal 4 karakter" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-password')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-brand-700 text-white text-xs font-bold">Simpan Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MODAL EDIT LOGO (OWNER)                                -->
+    <!-- ===================================================== -->
+    <div id="modal-logo" class="fixed inset-0 z-[130] bg-slate-900/60 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-slate-800">Ubah Logo Perusahaan</h3>
+                <button type="button" onclick="closeModal('modal-logo')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs text-slate-500">Pilih gambar logo (PNG/JPG) untuk ditampilkan di sidebar dan halaman login.</p>
+            <div class="flex flex-wrap gap-2">
+                <label class="px-4 py-2 rounded-xl bg-brand-700 text-white text-xs font-bold cursor-pointer">
+                    <i class="fa-solid fa-upload mr-1"></i> Upload Logo
+                    <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+                </label>
+                <button type="button" onclick="clearLogo()" class="px-4 py-2 rounded-xl border border-rose-200 text-rose-600 text-xs font-semibold">Reset ke Default (WL)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                           -->
+    <!-- ===================================================== -->
+    <script>
+        const STORAGE_KEY = 'winland_elshafa_db_v1';
+
+        // Konfigurasi warna status kavling
+        const STATUS_STYLES = {
+            'Tersedia': 'bg-slate-100 text-slate-700 border-slate-300',
+            'Pra-Booking': 'bg-amber-100 text-amber-800 border-amber-300',
+            'Booking': 'bg-cyan-100 text-cyan-800 border-cyan-300',
+            'Pemberkasan': 'bg-sky-100 text-sky-800 border-sky-300',
+            'Proses Bank': 'bg-indigo-100 text-indigo-800 border-indigo-300',
+            'SP3K': 'bg-purple-100 text-purple-800 border-purple-300',
+            'Sudah Akad': 'bg-emerald-100 text-emerald-800 border-emerald-300'
+        };
+
+        const STATUS_PIN_COLORS = {
+            'Tersedia': 'bg-slate-600',
+            'Pra-Booking': 'bg-amber-500',
+            'Booking': 'bg-cyan-500',
+            'Pemberkasan': 'bg-sky-500',
+            'Proses Bank': 'bg-indigo-500',
+            'SP3K': 'bg-purple-500',
+            'Sudah Akad': 'bg-emerald-600'
+        };
+
+        // Data awal demo
+        function getDefaultData() {
+            return {
+                logo: '',
+                siteplanImg: '',
+                gasUrl: '',
+                lastSaved: new Date().toLocaleString('id-ID'),
+                users: [
+                    { id: 'owner@winland.id', name: 'Owner El Shafa', role: 'Owner', pass: '123456', home: 'owner' },
+                    { id: 'marketing@winland.id', name: 'Tim Marketing', role: 'Marketing', pass: '123456', home: 'marketing' },
+                    { id: 'admin@winland.id', name: 'Admin Proyek', role: 'Admin', pass: '123456', home: 'admin' },
+                    { id: 'keuangan@winland.id', name: 'Divisi Keuangan', role: 'Keuangan', pass: '123456', home: 'keuangan' },
+                    { id: 'teknik@winland.id', name: 'Divisi Teknik', role: 'Teknik', pass: '123456', home: 'teknik' }
+                ],
+                kavlings: [
+                    { id: 'A-01', tipe: '36/72', harga: 166000000, status: 'Sudah Akad', konsumen: 'Ahmad Fauzi', hp: '081234567890', sales: 'Rina', bank: 'BTN', progres: 100, berkas: ['KTP','KK','NPWP','Slip Gaji','Rek. Koran'], x: 20, y: 30 },
+                    { id: 'A-02', tipe: '36/72', harga: 166000000, status: 'SP3K', konsumen: 'Siti Aminah', hp: '081345678901', sales: 'Rina', bank: 'BSI', progres: 85, berkas: ['KTP','KK','NPWP','Slip Gaji'], x: 35, y: 30 },
+                    { id: 'A-03', tipe: '36/72', harga: 166000000, status: 'Proses Bank', konsumen: 'Dedi Kurniawan', hp: '081456789012', sales: 'Andi', bank: 'BRI', progres: 60, berkas: ['KTP','KK','NPWP'], x: 50, y: 30 },
+                    { id: 'A-04', tipe: '36/72', harga: 166000000, status: 'Booking', konsumen: 'Dewi Lestari', hp: '081567890123', sales: 'Andi', bank: '-', progres: 35, berkas: ['KTP','KK'], x: 65, y: 30 },
+                    { id: 'A-05', tipe: '36/72', harga: 166000000, status: 'Tersedia', konsumen: '-', hp: '-', sales: '-', bank: '-', progres: 10, berkas: [], x: 80, y: 30 },
+                    { id: 'B-01', tipe: '45/84', harga: 350000000, status: 'Pra-Booking', konsumen: 'Hendra Wijaya', hp: '081678901234', sales: 'Rina', bank: '-', progres: 20, berkas: ['KTP'], x: 25, y: 65 },
+                    { id: 'B-02', tipe: '45/84', harga: 350000000, status: 'Tersedia', konsumen: '-', hp: '-', sales: '-', bank: '-', progres: 0, berkas: [], x: 45, y: 65 },
+                    { id: 'B-03', tipe: '45/84', harga: 350000000, status: 'Tersedia', konsumen: '-', hp: '-', sales: '-', bank: '-', progres: 0, berkas: [], x: 65, y: 65 }
+                ],
+                cashflows: [
+                    { id: 1, date: '2026-12-01', type: 'in', category: 'Pencairan Bank', desc: 'Pencairan Akad BTN Kavling A-01 a/n Ahmad Fauzi', amount: 150000000 },
+                    { id: 2, date: '2026-12-05', type: 'out', category: 'Material Bangunan', desc: 'Pembelian semen, bata ringan & besi beton', amount: 45000000 },
+                    { id: 3, date: '2026-12-10', type: 'out', category: 'Upah Tukang', desc: 'Termin upah tukang blok A', amount: 22500000 },
+                    { id: 4, date: '2026-12-14', type: 'in', category: 'Booking / UTJ', desc: 'UTJ Kavling A-04 a/n Dewi Lestari', amount: 2000000 }
+                ],
+                fasos: [
+                    { id: 'fas-1', name: 'Paving Jalan Utama', progres: 75 },
+                    { id: 'fas-2', name: 'Saluran Drainase', progres: 60 },
+                    { id: 'fas-3', name: 'Mushola Komplek', progres: 40 },
+                    { id: 'fas-4', name: 'Gerbang & Pos Security', progres: 90 }
+                ],
+                komplens: [
+                    { id: 1, kavling: 'A-01', desc: 'Cat dinding teras belakang sedikit retak rambut', status: 'Proses' }
+                ]
+            };
+        }
+
+        let DB = loadDB();
+        let activeUser = null;
+        let chartCashflowInstance = null;
+        let chartKavlingInstance = null;
+
+        function loadDB() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {
+                console.warn('Gagal membaca localStorage:', e);
+            }
+            return getDefaultData();
+        }
+
+        function saveDB(msg) {
+            try {
+                DB.lastSaved = new Date().toLocaleString('id-ID');
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+                const syncTimeEl = document.getElementById('sync-time');
+                if (syncTimeEl) syncTimeEl.textContent = 'Autosave: ' + DB.lastSaved;
+                if (msg) showToast(msg, 'success');
+            } catch (e) {
+                showToast('Gagal menyimpan data (memori browser penuh)', 'error');
+            }
+        }
+
+        function formatRupiah(num) {
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+        }
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const text = document.getElementById('toast-msg');
+            text.textContent = msg;
+            icon.className = type === 'error'
+                ? 'fa-solid fa-circle-exclamation text-rose-400 shrink-0'
+                : 'fa-solid fa-circle-check text-emerald-400 shrink-0';
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // ==================== LOGO ====================
+        function applyLogo() {
+            const sidebarImg = document.getElementById('sidebar-logo-img');
+            const sidebarFb = document.getElementById('sidebar-logo-fallback');
+            const loginImg = document.getElementById('login-logo-img');
+            const loginFb = document.getElementById('login-logo-fallback');
+            if (DB.logo) {
+                sidebarImg.src = DB.logo; sidebarImg.classList.remove('hidden'); sidebarFb.classList.add('hidden');
+                loginImg.src = DB.logo; loginImg.classList.remove('hidden'); loginFb.classList.add('hidden');
+            } else {
+                sidebarImg.classList.add('hidden'); sidebarFb.classList.remove('hidden');
+                loginImg.classList.add('hidden'); loginFb.classList.remove('hidden');
+            }
+        }
+
+        function openLogoEditorModal() {
+            document.getElementById('modal-logo').classList.remove('hidden');
+            document.getElementById('modal-logo').classList.add('flex');
+        }
+
+        function handleLogoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                DB.logo = evt.target.result;
+                saveDB('Logo perusahaan diperbarui');
+                applyLogo();
+                closeModal('modal-logo');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearLogo() {
+            DB.logo = '';
+            saveDB('Logo dikembalikan ke default');
+            applyLogo();
+            closeModal('modal-logo');
+        }
+
+        // ==================== LOGIN & AUTH ====================
+        function quickFillLogin(email, pass) {
+            document.getElementById('login-email').value = email;
+            document.getElementById('login-password').value = pass;
+            document.getElementById('login-error').classList.add('hidden');
+        }
+
+        function toggleLoginPassword() {
+            const inp = document.getElementById('login-password');
+            const icon = document.getElementById('login-eye-icon');
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash text-xs';
+            } else {
+                inp.type = 'password';
+                icon.className = 'fa-solid fa-eye text-xs';
+            }
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('login-email').value.trim().toLowerCase();
+            const passVal = document.getElementById('login-password').value;
+            const user = DB.users.find(u => u.id.toLowerCase() === idVal && u.pass === passVal);
+            const errEl = document.getElementById('login-error');
+
+            if (!user) {
+                errEl.textContent = 'Email / No. HP atau password tidak cocok.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+            activeUser = user;
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('active-user-name').textContent = user.name;
+            document.getElementById('active-user-role').textContent = 'Divisi ' + user.role;
+
+            const editLogoBtn = document.getElementById('btn-edit-logo-sidebar');
+            if (user.role === 'Owner') editLogoBtn.classList.remove('hidden');
+            else editLogoBtn.classList.add('hidden');
+
+            navigate(user.home || 'owner');
+            showToast('Selamat datang, ' + user.name);
+        }
+
+        function logoutUser() {
+            activeUser = null;
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('login-password').value = '';
+        }
+
+        function openChangePasswordModal() {
+            document.getElementById('modal-password').classList.remove('hidden');
+            document.getElementById('modal-password').classList.add('flex');
+        }
+
+        function handleChangePassword(e) {
+            e.preventDefault();
+            if (!activeUser) return;
+            const newPass = document.getElementById('new-user-password').value;
+            const u = DB.users.find(x => x.id === activeUser.id);
+            if (u) {
+                u.pass = newPass;
+                activeUser.pass = newPass;
+                saveDB('Password berhasil diperbarui');
+            }
+            document.getElementById('new-user-password').value = '';
+            closeModal('modal-password');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        // ==================== NAVIGASI ====================
+        const PAGE_META = {
+            owner: ['Dashboard Owner', 'Ringkasan eksekutif seluruh divisi secara real-time'],
+            marketing: ['Marketing & Siteplan', 'Pra-booking kavling & checklist berkas konsumen'],
+            admin: ['Admin & Progres Bank', 'Kelola siteplan, status kavling, bank KPR & akun marketing'],
+            keuangan: ['Keuangan & Arus Kas', 'Pencatatan pemasukan, pengeluaran & saldo kas proyek'],
+            teknik: ['Teknik & Progres Fisik', 'Pantauan pembangunan unit, fasos/fasum & komplen'],
+            settings: ['Setup Apps Script & Sync', 'Integrasi cloud, export/import JSON & reset data']
+        };
+
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebar-backdrop');
+            sb.classList.toggle('-translate-x-full');
+            bd.classList.toggle('hidden');
+        }
+
+        function navigate(view) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+            const target = document.getElementById('view-' + view);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === view) {
+                    btn.classList.add('bg-brand-800', 'text-white', 'shadow-sm');
+                } else {
+                    btn.classList.remove('bg-brand-800', 'text-white', 'shadow-sm');
+                }
+            });
+
+            const meta = PAGE_META[view] || ['Dashboard', ''];
+            document.getElementById('page-title').textContent = meta[0];
+            document.getElementById('page-subtitle').textContent = meta[1];
+
+            // Tutup sidebar di mobile
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebar-backdrop');
+            if (!sb.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                sb.classList.add('-translate-x-full');
+                bd.classList.add('hidden');
+            }
+
+            renderAll();
+        }
+
+        function openQuickKeepFromTopbar() {
+            navigate('marketing');
+            setTimeout(() => {
+                document.getElementById('form-marketing')?.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('mkt-nama')?.focus();
+            }, 150);
+        }
+
+        // ==================== RENDERING ====================
+        function renderAll() {
+            applyLogo();
+            renderOwnerView();
+            renderMarketingView();
+            renderAdminView();
+            renderKeuanganView();
+            renderTeknikView();
+            document.getElementById('gas-url-input').value = DB.gasUrl || '';
+        }
+
+        function renderOwnerView() {
+            const total = DB.kavlings.length;
+            const tersedia = DB.kavlings.filter(k => k.status === 'Tersedia').length;
+            const akad = DB.kavlings.filter(k => k.status === 'Sudah Akad').length;
+            const totalIn = DB.cashflows.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount), 0);
+            const totalOut = DB.cashflows.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount), 0);
+            const saldo = totalIn - totalOut;
+            const avgProg = total ? Math.round(DB.kavlings.reduce((s, k) => s + Number(k.progres || 0), 0) / total) : 0;
+            const komplenAktif = DB.komplens.filter(k => k.status !== 'Selesai').length;
+
+            document.getElementById('kpi-total-kavling').textContent = total;
+            document.getElementById('kpi-kavling-sub').textContent = `${tersedia} Tersedia • ${akad} Akad`;
+            document.getElementById('kpi-saldo-kas').textContent = formatRupiah(saldo);
+            document.getElementById('kpi-kas-sub').textContent = `In: ${formatRupiah(totalIn)} • Out: ${formatRupiah(totalOut)}`;
+            document.getElementById('kpi-progres-fisik').textContent = avgProg + '%';
+            document.getElementById('kpi-komplen').textContent = komplenAktif;
+
+            // Arus kas terbaru
+            const cfList = document.getElementById('owner-cashflow-list');
+            const latestCf = [...DB.cashflows].reverse().slice(0, 5);
+            cfList.innerHTML = latestCf.length ? latestCf.map(c => `
+                <div class="p-3.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+                    <div class="min-w-0">
+                        <p class="font-semibold text-slate-800 truncate">${c.desc}</p>
+                        <p class="text-[11px] text-slate-400">${c.date} • ${c.category}</p>
+                    </div>
+                    <span class="font-bold shrink-0 ${c.type === 'in' ? 'text-emerald-600' : 'text-rose-600'}">
+                        ${c.type === 'in' ? '+' : '-'}${formatRupiah(c.amount)}
+                    </span>
+                </div>
+            `).join('') : '<p class="p-4 text-xs text-slate-400 text-center">Belum ada transaksi.</p>';
+
+            // Teknik summary
+            const tList = document.getElementById('owner-teknik-list');
+            tList.innerHTML = DB.fasos.map(f => `
+                <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                        <span class="text-slate-700">${f.name}</span>
+                        <span class="text-orange-600">${f.progres}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-orange-500 rounded-full" style="width:${f.progres}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Summary table
+            const tbody = document.getElementById('owner-summary-tbody');
+            tbody.innerHTML = DB.kavlings.map(k => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-5 py-3 font-bold text-slate-800">${k.id} <span class="text-[11px] font-normal text-slate-400">(${k.tipe})</span></td>
+                    <td class="px-5 py-3">${k.konsumen}</td>
+                    <td class="px-5 py-3">
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${STATUS_STYLES[k.status] || 'bg-slate-100'}">${k.status}</span>
+                        ${k.bank && k.bank !== '-' ? `<span class="ml-1 text-xs font-semibold text-indigo-700">${k.bank}</span>` : ''}
+                    </td>
+                    <td class="px-5 py-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-20 h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-sky-500" style="width:${k.progres}%"></div></div>
+                            <span class="text-xs font-semibold">${k.progres}%</span>
+                        </div>
+                    </td>
+                    <td class="px-5 py-3 text-xs text-slate-500">${(k.berkas || []).length}/5 Dokumen</td>
+                </tr>
+            `).join('');
+
+            renderCharts(totalIn, totalOut);
+        }
+
+        function renderCharts(totalIn, totalOut) {
+            const ctxCf = document.getElementById('chartCashflow');
+            if (ctxCf && window.Chart) {
+                if (chartCashflowInstance) chartCashflowInstance.destroy();
+                chartCashflowInstance = new Chart(ctxCf, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Pemasukan', 'Pengeluaran', 'Saldo Bersih'],
+                        datasets: [{
+                            label: 'Nominal (Rp)',
+                            data: [totalIn, totalOut, totalIn - totalOut],
+                            backgroundColor: ['#10b981', '#f43f5e', '#047857'],
+                            borderRadius: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+            }
+
+            const ctxKav = document.getElementById('chartKavling');
+            if (ctxKav && window.Chart) {
+                if (chartKavlingInstance) chartKavlingInstance.destroy();
+                const counts = {};
+                DB.kavlings.forEach(k => counts[k.status] = (counts[k.status] || 0) + 1);
+                chartKavlingInstance = new Chart(ctxKav, {
+                    type: 'doughnut',
+                    data: {
+                        labels: Object.keys(counts),
+                        datasets: [{
+                            data: Object.values(counts),
+                            backgroundColor: ['#94a3b8', '#f59e0b', '#06b6d4', '#0ea5e9', '#6366f1', '#a855f7', '#10b981']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
+                    }
+                });
+            }
+        }
+
+        // ==================== MARKETING ====================
+        function handleSiteplanImgError() {
+            const stage = document.getElementById('siteplan-stage');
+            const empty = document.getElementById('siteplan-empty');
+            if (stage) stage.classList.add('hidden');
+            if (empty) empty.classList.remove('hidden');
+        }
+
+        function getActiveSalesName() {
+            return activeUser ? activeUser.name : '';
+        }
+
+        function isKavlingLockedForMarketing(k) {
+            if (!activeUser || activeUser.role !== 'Marketing') return false;
+            if (!k || k.status === 'Tersedia') return false;
+            const ownerSales = (k.sales || '').trim().toLowerCase();
+            if (!ownerSales || ownerSales === '-') return false;
+            return ownerSales !== activeUser.name.trim().toLowerCase() && ownerSales !== (activeUser.id || '').trim().toLowerCase();
+        }
+
+        function handleMarketingKavlingChange() {
+            const id = document.getElementById('mkt-kavling').value;
+            const k = DB.kavlings.find(x => x.id === id);
+            const banner = document.getElementById('mkt-lock-banner');
+            const bannerText = document.getElementById('mkt-lock-banner-text');
+            const submitBtn = document.getElementById('btn-mkt-submit');
+            const namaEl = document.getElementById('mkt-nama');
+            const hpEl = document.getElementById('mkt-hp');
+            const salesEl = document.getElementById('mkt-sales');
+
+            if (!k) return;
+            const locked = isKavlingLockedForMarketing(k);
+
+            if (locked) {
+                banner.classList.remove('hidden');
+                bannerText.textContent = `Kavling ${k.id} sudah dibooking oleh marketing lain (${k.sales}). Anda hanya bisa melihat data saja.`;
+                submitBtn.disabled = true;
+                namaEl.value = k.konsumen || '';
+                hpEl.value = k.hp || '';
+                salesEl.value = k.sales || '';
+                namaEl.readOnly = true;
+                hpEl.readOnly = true;
+                salesEl.readOnly = true;
+            } else {
+                banner.classList.add('hidden');
+                submitBtn.disabled = false;
+                namaEl.readOnly = false;
+                hpEl.readOnly = false;
+                salesEl.readOnly = false;
+                if (k.status !== 'Tersedia') {
+                    namaEl.value = k.konsumen !== '-' ? k.konsumen : '';
+                    hpEl.value = k.hp !== '-' ? k.hp : '';
+                    salesEl.value = k.sales !== '-' ? k.sales : getActiveSalesName();
+                } else {
+                    salesEl.value = getActiveSalesName() || salesEl.value;
+                }
+            }
+        }
+
+        function renderMarketingView() {
+            const stage = document.getElementById('siteplan-stage');
+            const empty = document.getElementById('siteplan-empty');
+            const img = document.getElementById('siteplan-img');
+            const pinsLayer = document.getElementById('siteplan-pins-layer');
+
+            if (DB.siteplanImg) {
+                img.src = DB.siteplanImg;
+                stage.classList.remove('hidden');
+                empty.classList.add('hidden');
+                pinsLayer.innerHTML = DB.kavlings.map(k => {
+                    const locked = isKavlingLockedForMarketing(k);
+                    return `
+                    <button type="button" onclick="selectKavlingForBooking('${k.id}')" style="left:${k.x || 50}%; top:${k.y || 50}%;"
+                        class="siteplan-pin px-2 py-0.5 rounded-full text-[10px] font-bold text-white shadow-lg border border-white ${STATUS_PIN_COLORS[k.status] || 'bg-slate-600'}">
+                        ${locked ? '<i class="fa-solid fa-lock mr-0.5 text-[8px]"></i>' : ''}${k.id}
+                    </button>
+                `;
+                }).join('');
+            } else {
+                stage.classList.add('hidden');
+                empty.classList.remove('hidden');
+            }
+
+            const grid = document.getElementById('kavling-grid');
+            grid.innerHTML = DB.kavlings.map(k => {
+                const locked = isKavlingLockedForMarketing(k);
+                return `
+                <button type="button" onclick="selectKavlingForBooking('${k.id}')" class="p-2.5 rounded-xl border text-left transition hover:shadow-md ${STATUS_STYLES[k.status] || 'bg-slate-100'} ${locked ? 'opacity-80' : ''}">
+                    <div class="font-bold text-xs flex items-center justify-between gap-1">
+                        <span>${k.id}</span>
+                        ${locked ? '<i class="fa-solid fa-lock text-[10px] text-rose-600" title="Dibooking marketing lain (hanya lihat)"></i>' : ''}
+                    </div>
+                    <div class="text-[10px] opacity-80 truncate">${k.status}</div>
+                </button>
+            `;
+            }).join('');
+
+            const select = document.getElementById('mkt-kavling');
+            const prevVal = select.value;
+            select.innerHTML = DB.kavlings.map(k => {
+                const locked = isKavlingLockedForMarketing(k);
+                return `<option value="${k.id}">${k.id} - ${k.tipe} (${k.status})${locked ? ' 🔒' : ''}</option>`;
+            }).join('');
+            if (prevVal && DB.kavlings.some(k => k.id === prevVal)) select.value = prevVal;
+            handleMarketingKavlingChange();
+
+            // Daftar konsumen milik marketing aktif (bisa edit berkas)
+            const myWrap = document.getElementById('mkt-my-consumers');
+            const myKavlings = DB.kavlings.filter(k =>
+                k.status !== 'Tersedia' && (!activeUser || activeUser.role !== 'Marketing' || !isKavlingLockedForMarketing(k))
+            );
+            myWrap.innerHTML = myKavlings.length ? myKavlings.map(k => `
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-800">${k.id} • ${k.konsumen}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${STATUS_STYLES[k.status] || ''}">${k.status}</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500">HP: ${k.hp || '-'} • Berkas: <b>${(k.berkas || []).join(', ') || 'Belum ada'}</b></div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" onclick="selectKavlingForBooking('${k.id}')" class="px-2.5 py-1 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-[11px] font-semibold">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i> Edit / Upload Berkas
+                        </button>
+                    </div>
+                </div>
+            `).join('') : '<p class="text-xs text-slate-400 col-span-full">Belum ada konsumen atas nama Anda.</p>';
+
+            // Dropdown kavling untuk form komplen marketing
+            const kmpSel = document.getElementById('mkt-kmp-kavling');
+            if (kmpSel) {
+                kmpSel.innerHTML = myKavlings.length
+                    ? myKavlings.map(k => `<option value="${k.id}">${k.id} - ${k.konsumen}</option>`).join('')
+                    : DB.kavlings.map(k => `<option value="${k.id}">${k.id} (${k.status})</option>`).join('');
+            }
+        }
+
+        function selectKavlingForBooking(id) {
+            const select = document.getElementById('mkt-kavling');
+            if (select) select.value = id;
+            handleMarketingKavlingChange();
+            document.getElementById('form-marketing')?.scrollIntoView({ behavior: 'smooth' });
+            const k = DB.kavlings.find(x => x.id === id);
+            if (isKavlingLockedForMarketing(k)) {
+                showToast(`Kavling ${id} sudah dibooking ${k.sales} (Mode Lihat Saja)`, 'error');
+            } else {
+                document.getElementById('mkt-nama')?.focus();
+                showToast('Kavling ' + id + ' dipilih');
+            }
+        }
+
+        function handleMarketingSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('mkt-kavling')?.value;
+            const k = DB.kavlings.find(x => x.id === id);
+            if (!k) return;
+
+            if (isKavlingLockedForMarketing(k)) {
+                showToast(`Ditolak! Kavling ${id} sudah dibooking oleh marketing lain (${k.sales}).`, 'error');
+                return;
+            }
+
+            const nama = document.getElementById('mkt-nama')?.value.trim() || '';
+            const hp = document.getElementById('mkt-hp')?.value.trim() || '';
+            const sales = document.getElementById('mkt-sales')?.value.trim() || getActiveSalesName();
+            const utj = Number(document.getElementById('mkt-utj')?.value || 0);
+
+            const berkas = [];
+            if (document.getElementById('doc-ktp')?.checked) berkas.push('KTP');
+            if (document.getElementById('doc-kk')?.checked) berkas.push('KK');
+            if (document.getElementById('doc-npwp')?.checked) berkas.push('NPWP');
+            if (document.getElementById('doc-slip')?.checked) berkas.push('Slip Gaji');
+            if (document.getElementById('doc-rek')?.checked) berkas.push('Rek. Koran');
+
+            const isNewBooking = k.status === 'Tersedia';
+            k.konsumen = nama;
+            k.hp = hp;
+            k.sales = sales;
+            if (isNewBooking) k.status = 'Pra-Booking';
+            k.berkas = berkas;
+
+            if (isNewBooking && utj > 0) {
+                DB.cashflows.push({
+                    id: Date.now(),
+                    date: new Date().toISOString().split('T')[0],
+                    type: 'in',
+                    category: 'Booking / UTJ',
+                    desc: `Pra-Booking / UTJ Kavling ${id} a/n ${nama}`,
+                    amount: utj
+                });
+            }
+
+            saveDB(isNewBooking ? `Pra-booking ${id} berhasil disimpan!` : `Data & berkas konsumen ${id} diperbarui!`);
+            document.getElementById('form-marketing')?.reset();
+            renderAll();
+        }
+
+        function handleMarketingKomplenSubmit(e) {
+            e.preventDefault();
+            const kavling = document.getElementById('mkt-kmp-kavling').value;
+            const desc = document.getElementById('mkt-kmp-desc').value.trim();
+            const fileInput = document.getElementById('mkt-kmp-file');
+            const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+
+            const pushKomplen = (fileName, fileData) => {
+                DB.komplens.unshift({
+                    id: Date.now(),
+                    kavling,
+                    desc,
+                    sales: getActiveSalesName() || 'Marketing',
+                    fileName: fileName || '',
+                    fileData: fileData || '',
+                    status: 'Menunggu Admin'
+                });
+                saveDB('Form komplen berhasil dikirim ke Admin untuk diajukan ke Teknik!');
+                document.getElementById('form-mkt-komplen').reset();
+                renderAll();
+            };
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = ev => pushKomplen(file.name, ev.target.result);
+                reader.readAsDataURL(file);
+            } else {
+                pushKomplen('', '');
+            }
+        }
+
+        function renderMarketingView() {
+            const stage = document.getElementById('siteplan-stage');
+            const empty = document.getElementById('siteplan-empty');
+            const img = document.getElementById('siteplan-img');
+            const pinsLayer = document.getElementById('siteplan-pins-layer');
+
+            if (DB.siteplanImg) {
+                img.src = DB.siteplanImg;
+                stage.classList.remove('hidden');
+                empty.classList.add('hidden');
+                pinsLayer.innerHTML = DB.kavlings.map(k => `
+                    <button type="button" onclick="selectKavlingForBooking('${k.id}')" style="left:${k.x || 50}%; top:${k.y || 50}%;"
+                        class="siteplan-pin px-2 py-0.5 rounded-full text-[10px] font-bold text-white shadow-lg border border-white ${STATUS_PIN_COLORS[k.status] || 'bg-slate-600'}">
+                        ${k.id}
+                    </button>
+                `).join('');
+            } else {
+                stage.classList.add('hidden');
+                empty.classList.remove('hidden');
+            }
+
+            const grid = document.getElementById('kavling-grid');
+            grid.innerHTML = DB.kavlings.map(k => `
+                <button type="button" onclick="selectKavlingForBooking('${k.id}')" class="p-2.5 rounded-xl border text-left transition hover:shadow-md ${STATUS_STYLES[k.status] || 'bg-slate-100'}">
+                    <div class="font-bold text-xs">${k.id}</div>
+                    <div class="text-[10px] opacity-80 truncate">${k.status}</div>
+                </button>
+            `).join('');
+
+            const select = document.getElementById('mkt-kavling');
+            const prevVal = select.value;
+            select.innerHTML = DB.kavlings.map(k => `<option value="${k.id}">${k.id} - ${k.tipe} (${k.status})</option>`).join('');
+            if (prevVal) select.value = prevVal;
+        }
+
+        function selectKavlingForBooking(id) {
+            const select = document.getElementById('mkt-kavling');
+            if (select) select.value = id;
+            document.getElementById('form-marketing')?.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('mkt-nama')?.focus();
+            showToast('Kavling ' + id + ' dipilih');
+        }
+
+        function handleMarketingSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('mkt-kavling').value;
+            const k = DB.kavlings.find(x => x.id === id);
+            if (!k) return;
+
+            const nama = document.getElementById('mkt-nama').value.trim();
+            const hp = document.getElementById('mkt-hp').value.trim();
+            const sales = document.getElementById('mkt-sales').value.trim();
+            const utj = Number(document.getElementById('mkt-utj').value || 0);
+
+            const berkas = [];
+            if (document.getElementById('doc-ktp').checked) berkas.push('KTP');
+            if (document.getElementById('doc-kk').checked) berkas.push('KK');
+            if (document.getElementById('doc-npwp').checked) berkas.push('NPWP');
+            if (document.getElementById('doc-slip').checked) berkas.push('Slip Gaji');
+            if (document.getElementById('doc-rek').checked) berkas.push('Rek. Koran');
+
+            k.konsumen = nama;
+            k.hp = hp;
+            k.sales = sales;
+            k.status = 'Pra-Booking';
+            k.berkas = berkas;
+
+            if (utj > 0) {
+                DB.cashflows.push({
+                    id: Date.now(),
+                    date: new Date().toISOString().split('T')[0],
+                    type: 'in',
+                    category: 'Booking / UTJ',
+                    desc: `Pra-Booking / UTJ Kavling ${id} a/n ${nama}`,
+                    amount: utj
+                });
+            }
+
+            saveDB(`Pra-booking ${id} berhasil disimpan!`);
+            document.getElementById('form-marketing').reset();
+            renderAll();
+        }
+
+        // ==================== ADMIN ====================
+        function renderAdminView() {
+            const tbody = document.getElementById('admin-kavling-tbody');
+            const statuses = Object.keys(STATUS_STYLES);
+            tbody.innerHTML = DB.kavlings.map(k => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-3 font-bold">${k.id}</td>
+                    <td class="px-4 py-3">
+                        <div>${k.tipe}</div>
+                        <div class="text-[11px] text-slate-400">${formatRupiah(k.harga)}</div>
+                    </td>
+                    <td class="px-4 py-3">
+                        <div class="font-semibold">${k.konsumen}</div>
+                        <div class="text-[11px] text-slate-400">Sales: ${k.sales}</div>
+                    </td>
+                    <td class="px-4 py-3">
+                        <select onchange="updateKavlingStatus('${k.id}', this.value)" class="rounded-lg border border-slate-300 px-2 py-1 text-xs bg-white">
+                            ${statuses.map(s => `<option value="${s}" ${k.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td class="px-4 py-3">
+                        <input type="text" value="${k.bank || '-'}" onchange="updateKavlingBank('${k.id}', this.value)" class="w-24 rounded-lg border border-slate-300 px-2 py-1 text-xs">
+                    </td>
+                    <td class="px-4 py-3">
+                        <button type="button" onclick="deleteKavling('${k.id}')" class="text-rose-500 hover:text-rose-700 text-xs font-semibold"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+
+            const mktList = document.getElementById('admin-marketing-list');
+            const mkts = DB.users.filter(u => u.role === 'Marketing');
+            mktList.innerHTML = mkts.map(m => `
+                <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium">
+                    ${m.name} (${m.id})
+                </span>
+            `).join('');
+
+            // Render antrean komplen di Admin (bisa Ajukan ke Teknik)
+            const admKmpList = document.getElementById('admin-komplen-list');
+            if (admKmpList) {
+                admKmpList.innerHTML = DB.komplens.length ? DB.komplens.map(c => `
+                    <div class="p-3.5 rounded-xl border ${c.status === 'Selesai' ? 'bg-emerald-50 border-emerald-200' : c.status === 'Diajukan ke Teknik' ? 'bg-amber-50 border-amber-200' : 'bg-white border-slate-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                        <div class="space-y-1">
+                            <div>
+                                <span class="font-bold text-slate-800">Kavling ${c.kavling}:</span>
+                                <span class="${c.status === 'Selesai' ? 'line-through text-slate-400' : 'text-slate-700'}">${c.desc}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-2">
+                                <span>Dari: <b>${c.sales || 'Admin'}</b></span>
+                                <span class="px-2 py-0.5 rounded-full font-semibold ${c.status === 'Selesai' ? 'bg-emerald-100 text-emerald-700' : c.status === 'Diajukan ke Teknik' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700'}">${c.status}</span>
+                                ${c.fileData ? `<a href="${c.fileData}" download="${c.fileName || 'form-komplen'}" class="text-sky-600 hover:underline font-semibold"><i class="fa-solid fa-paperclip mr-0.5"></i>${c.fileName || 'Unduh Form'}</a>` : ''}
+                            </div>
+                        </div>
+                        <div class="shrink-0">
+                            ${c.status === 'Menunggu Admin' ? `
+                                <button type="button" onclick="ajukanKomplenKeTeknik(${c.id})" class="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold transition">
+                                    <i class="fa-solid fa-share-from-square mr-1"></i> Ajukan ke Teknik
+                                </button>
+                            ` : c.status === 'Diajukan ke Teknik' ? '<span class="text-amber-700 font-bold"><i class="fa-solid fa-clock mr-1"></i> Menunggu Ceklis Teknik</span>' : '<span class="text-emerald-700 font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Selesai</span>'}
+                        </div>
+                    </div>
+                `).join('') : '<p class="text-xs text-slate-400 text-center py-4">Belum ada pengajuan komplen.</p>';
+            }
+        }
+
+        function ajukanKomplenKeTeknik(id) {
+            const c = DB.komplens.find(x => x.id === id);
+            if (!c) return;
+            c.status = 'Diajukan ke Teknik';
+            saveDB('Komplen berhasil diajukan ke divisi Teknik untuk diceklis!');
+            renderAll();
+        }
+
+        function updateKavlingStatus(id, status) {
+            const k = DB.kavlings.find(x => x.id === id);
+            if (!k) return;
+            k.status = status;
+            if (status === 'Tersedia') { k.konsumen = '-'; k.hp = '-'; k.sales = '-'; k.bank = '-'; k.berkas = []; }
+            saveDB(`Status ${id} diubah ke ${status}`);
+            renderAll();
+        }
+
+        function updateKavlingBank(id, bank) {
+            const k = DB.kavlings.find(x => x.id === id);
+            if (!k) return;
+            k.bank = bank.trim() || '-';
+            saveDB(`Bank kavling ${id} diperbarui`);
+            renderAll();
+        }
+
+        function promptAddKavling() {
+            const id = 'C-0' + (DB.kavlings.length + 1);
+            DB.kavlings.push({
+                id, tipe: '36/72', harga: 166000000, status: 'Tersedia',
+                konsumen: '-', hp: '-', sales: '-', bank: '-', progres: 0, berkas: [],
+                x: 15 + Math.floor(Math.random() * 70), y: 20 + Math.floor(Math.random() * 60)
+            });
+            saveDB(`Kavling baru ${id} ditambahkan`);
+            renderAll();
+        }
+
+        function deleteKavling(id) {
+            DB.kavlings = DB.kavlings.filter(k => k.id !== id);
+            saveDB(`Kavling ${id} dihapus`);
+            renderAll();
+        }
+
+        function handleAddMarketingUser(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-mkt-name').value.trim();
+            const hp = document.getElementById('new-mkt-hp').value.trim();
+            if (DB.users.some(u => u.id === hp)) {
+                showToast('No. HP sudah terdaftar!', 'error');
+                return;
+            }
+            DB.users.push({ id: hp, name, role: 'Marketing', pass: '123456', home: 'marketing' });
+            saveDB(`Akun marketing ${name} berhasil dibuat`);
+            e.target.reset();
+            renderAdminView();
+        }
+
+        // ==================== KEUANGAN ====================
+        function renderKeuanganView() {
+            const dateInp = document.getElementById('cf-date');
+            if (dateInp && !dateInp.value) dateInp.value = new Date().toISOString().split('T')[0];
+
+            const totalIn = DB.cashflows.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount), 0);
+            const totalOut = DB.cashflows.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount), 0);
+            const elIn = document.getElementById('fin-total-in');
+            const elOut = document.getElementById('fin-total-out');
+            const elSaldo = document.getElementById('fin-saldo');
+            if (elIn) elIn.textContent = formatRupiah(totalIn);
+            if (elOut) elOut.textContent = formatRupiah(totalOut);
+            if (elSaldo) elSaldo.textContent = formatRupiah(totalIn - totalOut);
+
+            const tbody = document.getElementById('keuangan-tbody');
+            if (!tbody) return;
+            tbody.innerHTML = [...DB.cashflows].reverse().map(c => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-3 whitespace-nowrap">${c.date}</td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100">${c.category}</span></td>
+                    <td class="px-4 py-3">${c.desc}</td>
+                    <td class="px-4 py-3 text-right font-bold whitespace-nowrap ${c.type === 'in' ? 'text-emerald-600' : 'text-rose-600'}">
+                        ${c.type === 'in' ? '+' : '-'}${formatRupiah(c.amount)}
+                    </td>
+                    <td class="px-4 py-3 text-center">
+                        <button type="button" onclick="deleteCashflow(${c.id})" class="text-rose-400 hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function handleCashflowSubmit(e) {
+            e.preventDefault();
+            DB.cashflows.push({
+                id: Date.now(),
+                date: document.getElementById('cf-date').value,
+                type: document.getElementById('cf-type').value,
+                category: document.getElementById('cf-category').value,
+                amount: Number(document.getElementById('cf-amount').value),
+                desc: document.getElementById('cf-desc').value.trim()
+            });
+            saveDB('Transaksi arus kas berhasil dicatat');
+            document.getElementById('cf-amount').value = '';
+            document.getElementById('cf-desc').value = '';
+            renderAll();
+        }
+
+        function deleteCashflow(id) {
+            DB.cashflows = DB.cashflows.filter(c => c.id !== id);
+            saveDB('Transaksi dihapus');
+            renderAll();
+        }
+
+        // ==================== TEKNIK ====================
+        function renderTeknikView() {
+            const grid = document.getElementById('teknik-kavling-grid');
+            grid.innerHTML = DB.kavlings.map(k => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-slate-800">${k.id}</span>
+                        <span class="text-xs font-extrabold text-sky-600">${k.progres}%</span>
+                    </div>
+                    <input type="range" min="0" max="100" step="5" value="${k.progres}"
+                        onchange="updateKavlingProgres('${k.id}', this.value)"
+                        class="w-full accent-sky-600 cursor-pointer">
+                    <p class="text-[11px] text-slate-500 truncate">Konsumen: ${k.konsumen}</p>
+                </div>
+            `).join('');
+
+            const fasosList = document.getElementById('teknik-fasos-list');
+            fasosList.innerHTML = DB.fasos.map(f => `
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs font-semibold">
+                        <span>${f.name}</span>
+                        <span class="text-orange-600">${f.progres}%</span>
+                    </div>
+                    <input type="range" min="0" max="100" step="5" value="${f.progres}"
+                        onchange="updateFasosProgres('${f.id}', this.value)"
+                        class="w-full accent-orange-500 cursor-pointer">
+                </div>
+            `).join('');
+
+            const kmpSel = document.getElementById('kmp-kavling');
+            kmpSel.innerHTML = DB.kavlings.map(k => `<option value="${k.id}">${k.id}</option>`).join('');
+
+            const kmpList = document.getElementById('teknik-komplen-list');
+            const teknikKomplens = DB.komplens.filter(c => c.status !== 'Menunggu Admin');
+            kmpList.innerHTML = teknikKomplens.length ? teknikKomplens.map(c => `
+                <div class="p-3 rounded-xl border ${c.status === 'Selesai' ? 'bg-emerald-50 border-emerald-200' : 'border-slate-200 bg-white'} flex items-center justify-between gap-3 text-xs">
+                    <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+                        <input type="checkbox" ${c.status === 'Selesai' ? 'checked' : ''} onchange="toggleKomplenStatus(${c.id})" class="mt-0.5 w-4 h-4 accent-emerald-600 rounded shrink-0">
+                        <div class="min-w-0">
+                            <span class="font-bold text-slate-800">${c.kavling}:</span>
+                            <span class="${c.status === 'Selesai' ? 'line-through text-slate-400' : 'text-slate-700'}">${c.desc}</span>
+                            ${c.fileData ? `<div class="mt-0.5"><a href="${c.fileData}" download="${c.fileName || 'form-komplen'}" class="text-sky-600 hover:underline font-semibold"><i class="fa-solid fa-paperclip mr-0.5"></i>${c.fileName || 'Lihat Form'}</a></div>` : ''}
+                        </div>
+                    </label>
+                    <span class="px-2.5 py-1 rounded-full font-bold shrink-0 ${c.status === 'Selesai' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                        ${c.status === 'Selesai' ? 'Selesai' : 'Proses'}
+                    </span>
+                </div>
+            `).join('') : '<p class="text-xs text-slate-400 text-center py-4">Tidak ada komplen yang diajukan Admin.</p>';
+        }
+
+        function updateKavlingProgres(id, val) {
+            const k = DB.kavlings.find(x => x.id === id);
+            if (!k) return;
+            k.progres = Number(val);
+            saveDB(`Progres ${id}: ${val}%`);
+            renderAll();
+        }
+
+        function updateFasosProgres(id, val) {
+            const f = DB.fasos.find(x => x.id === id);
+            if (!f) return;
+            f.progres = Number(val);
+            saveDB(`Progres ${f.name}: ${val}%`);
+            renderAll();
+        }
+
+        function handleAddKomplen(e) {
+            e.preventDefault();
+            DB.komplens.push({
+                id: Date.now(),
+                kavling: document.getElementById('kmp-kavling').value,
+                desc: document.getElementById('kmp-desc').value.trim(),
+                status: 'Diajukan ke Teknik'
+            });
+            saveDB('Laporan komplen ditambahkan');
+            document.getElementById('kmp-desc').value = '';
+            renderAll();
+        }
+
+        function toggleKomplenStatus(id) {
+            const c = DB.komplens.find(x => x.id === id);
+            if (!c) return;
+            c.status = c.status === 'Selesai' ? 'Diajukan ke Teknik' : 'Selesai';
+            saveDB('Status komplen diperbarui');
+            renderAll();
+        }
+
+        // ==================== SETTINGS & SYNC ====================
+        function saveGasUrl() {
+            DB.gasUrl = document.getElementById('gas-url-input').value.trim();
+            saveDB('URL Apps Script disimpan');
+        }
+
+        function syncFromCloud(manual) {
+            const icon = document.getElementById('sync-icon');
+            icon.classList.add('fa-spin');
+            setTimeout(() => {
+                icon.classList.remove('fa-spin');
+                if (!DB.gasUrl) {
+                    if (manual) showToast('Mode Lokal aktif (belum ada URL Apps Script)');
+                } else {
+                    if (manual) showToast('Sinkronisasi cloud selesai');
+                }
+            }, 600);
+        }
+
+        function exportDataJSON() {
+            const blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `winland-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File backup JSON berhasil diunduh');
+        }
+
+        function importDataJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const parsed = JSON.parse(evt.target.result);
+                    if (parsed && Array.isArray(parsed.kavlings)) {
+                        DB = parsed;
+                        saveDB('Data berhasil dipulihkan dari JSON');
+                        renderAll();
+                    } else {
+                        showToast('Format JSON tidak valid', 'error');
+                    }
+                } catch (err) {
+                    showToast('Gagal membaca file JSON', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetAllDemoData() {
+            DB = getDefaultData();
+            saveDB('Seluruh data dikembalikan ke kondisi demo');
+            renderAll();
+        }
+
+        // Inisialisasi awal
+        applyLogo();
+        document.getElementById('sync-time').textContent = 'Autosave: ' + (DB.lastSaved || '-');
+    </script>
+</body>
+</html>
